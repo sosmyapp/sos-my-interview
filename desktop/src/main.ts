@@ -162,13 +162,29 @@ async function ask(message: string, detail: string, buttons: string[]): Promise<
   return response
 }
 
+/** The newest release when it is newer than this app; throws when GitHub cannot be asked. */
+async function latestUpdate(): Promise<Update | null> {
+  const release = await fetchLatestRelease(fetch, `SOS-My-Interview/${app.getVersion()}`)
+  return findUpdate(release, app.getVersion(), process.arch)
+}
+
+/** Where the app is, when it can replace itself with the update, and why not when it cannot. */
+function installation(update: Update): { bundle: string | null; blocker: string | null } {
+  const bundle = bundlePath(app.getPath('exe'))
+  // Only the macOS app replaces itself, so elsewhere the reason is given whatever the release holds.
+  const blocker =
+    update.archive || process.platform !== 'darwin'
+      ? replaceBlocker({ packaged: app.isPackaged, platform: process.platform, bundle, writable })
+      : 'This release cannot be installed from inside the app.'
+  return { bundle: blocker || !update.archive ? null : bundle, blocker }
+}
+
 /** Look for a newer release. `manual` is true when the user asked, so every outcome is reported. */
 async function checkForUpdates(manual: boolean) {
   if (updating) return
   let update: Update | null
   try {
-    const release = await fetchLatestRelease(fetch, `SOS-My-Interview/${app.getVersion()}`)
-    update = findUpdate(release, app.getVersion(), process.arch)
+    update = await latestUpdate()
   } catch (e) {
     // Offline or rate-limited: say so only when the user asked.
     if (manual) await ask('Could not check for updates', (e as Error).message, ['OK'])
@@ -179,15 +195,10 @@ async function checkForUpdates(manual: boolean) {
     return
   }
 
-  const bundle = bundlePath(app.getPath('exe'))
-  // Only the macOS app replaces itself, so elsewhere the reason is given whatever the release holds.
-  const blocker =
-    update.archive || process.platform !== 'darwin'
-      ? replaceBlocker({ packaged: app.isPackaged, platform: process.platform, bundle, writable })
-      : 'This release cannot be installed from inside the app.'
+  const { bundle, blocker } = installation(update)
   const title = `SOS My Interview ${update.version} is available`
   const have = `You have ${app.getVersion()}.`
-  if (blocker || !update.archive || !bundle) {
+  if (!bundle) {
     const choice = await ask(title, `${have} ${blocker}`, ['Open the Download Page', 'Later'])
     if (choice === 0) void shell.openExternal(update.notesUrl)
     return
