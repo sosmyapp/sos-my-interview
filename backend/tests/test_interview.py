@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from app import evaluate, follow_up, tailored
+from app import evaluate, follow_up, questions_to_ask, tailored
 from app.llm import LLMError
 
 TURNS = [{"question": "Tell me about yourself.", "answer": "I build payment systems."}]
@@ -24,6 +24,7 @@ def model(monkeypatch):
     monkeypatch.setattr(follow_up, "complete", complete)
     monkeypatch.setattr(evaluate, "complete", complete)
     monkeypatch.setattr(tailored, "complete", complete)
+    monkeypatch.setattr(questions_to_ask, "complete", complete)
     return complete
 
 
@@ -118,3 +119,19 @@ def test_tailored_questions_are_given_the_company_info(client, model):
     tailored.generate_questions("Engineer", "We build payments.", None, company_info="Acme makes terminals.")
     assert "</job_posting>\n\n<company_info>\nAcme makes terminals.\n</company_info>" in model.user
     assert "company information" in model.system
+
+
+def test_questions_to_ask_are_explained_in_the_feedback_language(client, model):
+    client.put("/api/settings", json={"feedback_language": "Korean"})
+    model.reply = json.dumps({"questions": [{"question": "How does the team ship?", "reason": "팀의 방식을 묻습니다."}]})
+    asked = questions_to_ask.generate_questions_to_ask("<job_posting title='Engineer'>\nWe build payments.\n</job_posting>")
+    assert [(q.question, q.reason) for q in asked] == [("How does the team ship?", "팀의 방식을 묻습니다.")]
+    assert "Korean" in model.system
+    assert model.user.startswith("<job_posting title='Engineer'>")
+
+
+def test_questions_to_ask_are_worded_for_the_candidate_to_say(client, model):
+    client.put("/api/settings", json={"english_level": "B1"})
+    model.reply = json.dumps({"questions": [{"question": "How does the team ship?", "reason": "x"}]})
+    questions_to_ask.generate_questions_to_ask("<job_posting title='Engineer'>\nWe build payments.\n</job_posting>")
+    assert "CEFR level B1" in model.system and "say it aloud" in model.system

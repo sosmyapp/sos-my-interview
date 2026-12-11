@@ -5,6 +5,7 @@ import pytest
 from app import background
 from app.background import MAX_CHARS, _extract_structured, _html_to_text, candidate_background
 from app.llm import LLMError
+from app.questions_to_ask import QuestionToAsk
 
 POSTING = {"title": "Backend Engineer at Acme", "text": "Build and run our payment APIs."}
 
@@ -182,6 +183,37 @@ def test_company_info_is_saved_and_used_for_its_questions(client, questions):
 
     cleared = client.delete(url).json()
     assert cleared["company_info_text"] is None and cleared["company_info_filename"] is None
+
+
+def test_questions_to_ask_are_written_from_the_posting_and_kept(client, questions, monkeypatch):
+    contexts = []
+
+    def generate(context):
+        contexts.append(context)
+        return [QuestionToAsk(question="What would success look like in the first 90 days?", reason="Shows you plan ahead.")]
+
+    monkeypatch.setattr(background, "generate_questions_to_ask", generate)
+    client.put("/api/resume", data={"text": "Common résumé"})
+    posting = add_posting(client)
+    assert posting["questions_to_ask"] == []
+    client.put(f"/api/postings/{posting['id']}/documents/company_info", data={"text": "Acme makes terminals."})
+
+    written = client.post(f"/api/postings/{posting['id']}/questions-to-ask").json()
+    expected = [{"question": "What would success look like in the first 90 days?", "reason": "Shows you plan ahead."}]
+    assert written["questions_to_ask"] == expected
+    assert client.get(f"/api/postings/{posting['id']}").json()["questions_to_ask"] == expected
+    assert "<company_info>\nAcme makes terminals." in contexts[0] and "<resume>\nCommon résumé" in contexts[0]
+
+
+def test_questions_to_ask_report_a_model_failure_and_keep_the_old_ones(client, questions, monkeypatch):
+    def fail(context):
+        raise LLMError("The model is down.")
+
+    monkeypatch.setattr(background, "generate_questions_to_ask", fail)
+    posting = add_posting(client)
+    response = client.post(f"/api/postings/{posting['id']}/questions-to-ask")
+    assert response.status_code == 502
+    assert client.get(f"/api/postings/{posting['id']}").json()["questions_to_ask"] == []
 
 
 def test_deleting_a_posting_removes_its_questions(client, questions):

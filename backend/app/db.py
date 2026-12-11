@@ -90,6 +90,8 @@ def init_db() -> None:
             "cover_letter_filename",
             "company_info_text",
             "company_info_filename",
+            # JSON list of {question, reason}: what the user can ask at the end of an interview.
+            "questions_to_ask",
         ):
             if column not in columns:
                 conn.execute(f"ALTER TABLE job_postings ADD COLUMN {column} TEXT")
