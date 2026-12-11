@@ -101,6 +101,9 @@ const tr: Record<keyof typeof en, string> = {
   'posting.view': '(görüntüle)',
   'posting.useOwn': 'Bu ilan için yazılmış bir özgeçmiş kullan',
   'posting.coverLetter': 'Ön yazı',
+  'posting.companyInfo': 'Şirket bilgileri',
+  'posting.companyInfoBody':
+    'Şirket hakkında bildikleriniz, örneğin şirketin kendi tanıtımı veya son haberler. Bu ilanın soruları, ek soruları ve geri bildirimleri bunu dikkate alır.',
   'posting.rewrite': 'Soruları yeniden yaz',
   'posting.write': 'Soruları yaz',
 

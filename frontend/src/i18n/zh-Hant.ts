@@ -97,6 +97,9 @@ const zhHant: Record<keyof typeof en, string> = {
   'posting.view': '（檢視）',
   'posting.useOwn': '使用為這個職缺寫的履歷',
   'posting.coverLetter': '求職信',
+  'posting.companyInfo': '公司資訊',
+  'posting.companyInfoBody':
+    '你蒐集的公司資料，例如公司介紹或近期新聞。這個職缺的問題、追問和回饋都會參考它。',
   'posting.rewrite': '重新撰寫問題',
   'posting.write': '撰寫問題',
 

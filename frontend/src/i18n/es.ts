@@ -103,6 +103,9 @@ const es: Record<keyof typeof en, string> = {
   'posting.view': '(ver)',
   'posting.useOwn': 'Usar un currículum escrito para esta oferta',
   'posting.coverLetter': 'Carta de presentación',
+  'posting.companyInfo': 'Información de la empresa',
+  'posting.companyInfoBody':
+    'Lo que sabes de la empresa, como su propia presentación o noticias recientes. Las preguntas, repreguntas y comentarios de esta oferta se basan en ello.',
   'posting.rewrite': 'Reescribir las preguntas',
   'posting.write': 'Escribir las preguntas',
 

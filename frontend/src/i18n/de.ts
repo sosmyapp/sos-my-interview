@@ -107,6 +107,9 @@ const de: Record<keyof typeof en, string> = {
   'posting.view': '(ansehen)',
   'posting.useOwn': 'Einen für diese Anzeige geschriebenen Lebenslauf verwenden',
   'posting.coverLetter': 'Anschreiben',
+  'posting.companyInfo': 'Informationen zum Unternehmen',
+  'posting.companyInfoBody':
+    'Was du über das Unternehmen weißt, etwa seine eigene Vorstellung oder aktuelle Nachrichten. Fragen, Nachfragen und Feedback zu dieser Stelle greifen darauf zurück.',
   'posting.rewrite': 'Fragen neu schreiben',
   'posting.write': 'Fragen schreiben',
 

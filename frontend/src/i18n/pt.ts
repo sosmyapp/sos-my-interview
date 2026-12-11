@@ -103,6 +103,9 @@ const pt: Record<keyof typeof en, string> = {
   'posting.view': '(ver)',
   'posting.useOwn': 'Usar um currículo escrito para esta vaga',
   'posting.coverLetter': 'Carta de apresentação',
+  'posting.companyInfo': 'Informações da empresa',
+  'posting.companyInfoBody':
+    'O que você sabe sobre a empresa, como a apresentação dela ou notícias recentes. As perguntas, perguntas de aprofundamento e o feedback desta vaga se baseiam nisso.',
   'posting.rewrite': 'Reescrever as perguntas',
   'posting.write': 'Escrever as perguntas',
 

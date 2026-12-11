@@ -102,6 +102,9 @@ const bn: Record<keyof typeof en, string> = {
   'posting.view': '(দেখুন)',
   'posting.useOwn': 'এই বিজ্ঞপ্তির জন্য লেখা জীবনবৃত্তান্ত ব্যবহার করুন',
   'posting.coverLetter': 'কভার লেটার',
+  'posting.companyInfo': 'কোম্পানির তথ্য',
+  'posting.companyInfoBody':
+    'কোম্পানি সম্পর্কে আপনি যা জানেন, যেমন কোম্পানির নিজস্ব পরিচিতি বা সাম্প্রতিক খবর। এই চাকরির প্রশ্ন, পরবর্তী প্রশ্ন ও মতামত এটি বিবেচনা করে।',
   'posting.rewrite': 'প্রশ্ন নতুন করে লেখান',
   'posting.write': 'প্রশ্ন লেখান',
 

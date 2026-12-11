@@ -99,6 +99,9 @@ export default {
   'posting.view': '(view)',
   'posting.useOwn': 'Use a résumé written for this posting',
   'posting.coverLetter': 'Cover letter',
+  'posting.companyInfo': 'Company information',
+  'posting.companyInfoBody':
+    'What you know about the company, such as its own introduction or recent news. Questions, follow-ups, and feedback for this posting draw on it.',
   'posting.rewrite': 'Rewrite questions',
   'posting.write': 'Write questions',
 

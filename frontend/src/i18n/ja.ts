@@ -101,6 +101,9 @@ const ja: Record<keyof typeof en, string> = {
   'posting.view': '（表示）',
   'posting.useOwn': 'この求人用の履歴書を使う',
   'posting.coverLetter': 'カバーレター',
+  'posting.companyInfo': '会社情報',
+  'posting.companyInfoBody':
+    '会社紹介の資料や最近のニュースなど、会社について集めた内容です。この求人の質問、深掘り質問、フィードバックに反映されます。',
   'posting.rewrite': '質問を作り直す',
   'posting.write': '質問を作成',
 

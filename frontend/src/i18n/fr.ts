@@ -106,6 +106,9 @@ const fr: Record<keyof typeof en, string> = {
   'posting.view': '(voir)',
   'posting.useOwn': 'Utiliser un CV rédigé pour cette offre',
   'posting.coverLetter': 'Lettre de motivation',
+  'posting.companyInfo': 'Informations sur l\'entreprise',
+  'posting.companyInfoBody':
+    'Ce que vous savez de l\'entreprise, comme sa propre présentation ou ses actualités récentes. Les questions, relances et retours pour cette offre s\'en inspirent.',
   'posting.rewrite': 'Réécrire les questions',
   'posting.write': 'Rédiger les questions',
 
