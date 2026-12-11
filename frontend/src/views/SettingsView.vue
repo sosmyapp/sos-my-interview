@@ -382,26 +382,26 @@ onMounted(async () => {
         <div>
           <h2 class="card-title">{{ t('settings.version') }}</h2>
           <p v-if="version.current" class="text-sm text-base-content/70">
-            {{ t('settings.versionCurrent', { version: version.current }) }}
+            {{ t('settings.currentVersion', { version: version.current }) }}
           </p>
         </div>
         <div>
           <button class="btn btn-sm" :disabled="version.status === 'checking'" @click="version.check()">
             <span v-if="version.status === 'checking'" class="loading loading-spinner loading-xs"></span>
-            {{ version.status === 'checking' ? t('settings.versionChecking') : t('settings.versionCheck') }}
+            {{ version.status === 'checking' ? t('settings.checking') : t('settings.checkUpdates') }}
           </button>
         </div>
         <div v-if="version.status === 'upToDate'" role="status" class="alert alert-success alert-soft">
-          {{ t('settings.versionUpToDate') }}
+          {{ t('settings.upToDate') }}
         </div>
         <div v-if="version.status === 'newer' && version.latest" role="status" class="alert alert-info alert-soft">
-          <span>{{ t('settings.versionNewer', { version: version.latest.version }) }}</span>
+          <span>{{ t('settings.newVersion', { version: version.latest.version }) }}</span>
           <a class="btn btn-sm btn-primary" :href="version.latest.url" target="_blank" rel="noreferrer">
-            {{ t('settings.versionDownload') }}
+            {{ t('settings.download') }}
           </a>
         </div>
         <div v-if="version.status === 'failed'" role="alert" class="alert alert-error alert-soft">
-          {{ t('settings.versionFailed', { error: version.error }) }}
+          {{ t('settings.checkFailed', { error: version.error }) }}
         </div>
       </div>
     </section>
