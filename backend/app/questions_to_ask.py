@@ -25,9 +25,12 @@ questions this candidate could ask the interviewer at the end of a first-round i
 the job posting below, so they come prepared.
 
 Good questions show genuine interest and that the candidate did their homework:
-- draw on the company information, if given: its products, customers, direction, or values;
-- draw on the candidate's résumé or cover letter, if given, to ask about how their own
-  experience would be used, or about what the role needs that they want to grow into;
+- if company information is given, base at least two questions on something specific in
+  it, such as a product, a customer group, a plan, or a stated value, and name it;
+- if a résumé or cover letter is given, base at least one question on the candidate's own
+  experience: how it would be used here, or what the role needs that they want to grow into.
+  Never state experience the documents do not show; without them, leave the candidate's
+  background out of the questions;
 - ask about the team and how it works, what success in the first months looks like, the
   biggest challenges of the role, and how the interviewer sees the company's direction.
 Do not ask what the posting or the company information already answers, and do not ask
