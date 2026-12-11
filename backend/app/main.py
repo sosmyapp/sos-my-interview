@@ -21,6 +21,7 @@ from .paths import FRONTEND_DIST
 from .settings import router as settings_router
 from .speech import synthesize
 from .transcribe import caption, to_wav, transcribe
+from .version import router as version_router
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
@@ -36,6 +37,7 @@ app.include_router(background_router)
 app.include_router(models_router)
 app.include_router(other_apps_router)
 app.include_router(settings_router)
+app.include_router(version_router)
 
 
 class Question(BaseModel):
