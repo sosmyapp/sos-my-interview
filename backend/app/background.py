@@ -368,6 +368,11 @@ def candidate_background(question_id: int | None = None) -> str:
         else:
             common = conn.execute("SELECT text FROM resume WHERE id = 1").fetchone()
             resume = common["text"] if common else None
+    return _background_sections(posting, resume)
+
+
+def _background_sections(posting: Posting | None, resume: str | None) -> str:
+    """A posting, its company information, a résumé, and a cover letter, as a prompt section."""
     sections = []
     if posting:
         sections.append(f"<job_posting title={posting.title!r}>\n{posting.text}\n</job_posting>")
