@@ -381,28 +381,20 @@ onMounted(async () => {
       <div class="card-body gap-4">
         <div>
           <h2 class="card-title">{{ t('settings.version') }}</h2>
-          <p v-if="version.current" class="text-sm text-base-content/70">
-            {{ t('settings.currentVersion', { version: version.current }) }}
-          </p>
+          <p v-if="version.current" class="text-sm text-base-content/70">{{ t('settings.currentVersion', { version: version.current }) }}</p>
         </div>
-        <div>
-          <button class="btn btn-sm" :disabled="version.status === 'checking'" @click="version.check()">
-            <span v-if="version.status === 'checking'" class="loading loading-spinner loading-xs"></span>
-            {{ version.status === 'checking' ? t('settings.checking') : t('settings.checkUpdates') }}
+        <button class="btn self-start" :disabled="version.status === 'checking'" @click="version.check()">
+          {{ version.status === 'checking' ? t('settings.checking') : t('settings.checkUpdates') }}
+        </button>
+        <div v-if="version.status === 'newer' && version.latest" role="status" class="alert alert-info alert-soft flex-wrap">
+          <span class="grow">{{ t('settings.newVersion', { version: version.latest.version }) }}</span>
+          <a v-if="version.latest.url" class="btn btn-info btn-sm" :href="version.latest.url" target="_blank" rel="noreferrer">{{ t('settings.download') }}</a>
+          <button v-else class="btn btn-info btn-sm" :disabled="version.installing" @click="version.install()">
+            {{ version.installing ? t('settings.installing') : version.latest.installable ? t('settings.updateAndRestart') : t('settings.download') }}
           </button>
         </div>
-        <div v-if="version.status === 'upToDate'" role="status" class="alert alert-success alert-soft">
-          {{ t('settings.upToDate') }}
-        </div>
-        <div v-if="version.status === 'newer' && version.latest" role="status" class="alert alert-info alert-soft">
-          <span>{{ t('settings.newVersion', { version: version.latest.version }) }}</span>
-          <a class="btn btn-sm btn-primary" :href="version.latest.url" target="_blank" rel="noreferrer">
-            {{ t('settings.download') }}
-          </a>
-        </div>
-        <div v-if="version.status === 'failed'" role="alert" class="alert alert-error alert-soft">
-          {{ t('settings.checkFailed', { error: version.error }) }}
-        </div>
+        <div v-else-if="version.status === 'upToDate'" role="status" class="alert alert-success alert-soft">{{ t('settings.upToDate') }}</div>
+        <div v-if="version.error" role="alert" class="alert alert-error alert-soft">{{ t('settings.checkFailed', { error: version.error }) }}</div>
       </div>
     </section>
 

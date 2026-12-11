@@ -1,5 +1,5 @@
 import { createPinia, setActivePinia } from 'pinia'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { api } from '../api'
 import { useVersionStore } from './version'
 
@@ -33,7 +33,7 @@ describe('the version', () => {
     await store.check()
     expect(api).toHaveBeenCalledWith('/version/latest')
     expect(store.status).toBe('newer')
-    expect(store.latest).toEqual(latest)
+    expect(store.latest).toEqual({ version: '0.10.0', url: latest.url, installable: false })
   })
 
   it('is up to date when no later release is out', async () => {
@@ -60,5 +60,45 @@ describe('the version', () => {
     reply({ version: '0.9.1', url: '', newer: false })
     await check
     expect(store.status).toBe('upToDate')
+  })
+
+  describe('in the desktop app', () => {
+    const desktop = { checkForUpdates: vi.fn(), installUpdate: vi.fn() }
+
+    beforeEach(() => {
+      desktop.checkForUpdates.mockReset()
+      desktop.installUpdate.mockReset()
+      vi.stubGlobal('window', { desktop })
+    })
+    afterEach(() => {
+      vi.unstubAllGlobals()
+    })
+
+    it('asks the app itself, which can install the update', async () => {
+      desktop.checkForUpdates.mockResolvedValue({ version: '0.11.0', installable: true })
+      const store = useVersionStore()
+      await store.check()
+      expect(api).not.toHaveBeenCalled()
+      expect(store.status).toBe('newer')
+      expect(store.latest).toEqual({ version: '0.11.0', url: null, installable: true })
+    })
+
+    it('is up to date when the app finds nothing newer', async () => {
+      desktop.checkForUpdates.mockResolvedValue(null)
+      const store = useVersionStore()
+      await store.check()
+      expect(store.status).toBe('upToDate')
+    })
+
+    it('installs the update through the app, and keeps the reason when it fails', async () => {
+      desktop.installUpdate.mockRejectedValue(new Error('No space left'))
+      const store = useVersionStore()
+      const install = store.install()
+      expect(store.installing).toBe(true)
+      await install
+      expect(desktop.installUpdate).toHaveBeenCalled()
+      expect(store.installing).toBe(false)
+      expect(store.error).toBe('No space left')
+    })
   })
 })

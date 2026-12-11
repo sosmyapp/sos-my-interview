@@ -1,6 +1,6 @@
 // Desktop shell: starts the FastAPI backend, which also serves the built frontend, and shows
 // it in a window. The backend is stopped when the app quits.
-import { app, BrowserWindow, dialog, Menu, session, shell, systemPreferences } from 'electron'
+import { app, BrowserWindow, dialog, ipcMain, type IpcMainInvokeEvent, Menu, session, shell, systemPreferences } from 'electron'
 import { type ChildProcess, spawn } from 'node:child_process'
 import { accessSync, constants, createWriteStream, existsSync, mkdirSync } from 'node:fs'
 import { mkdir, rm } from 'node:fs/promises'
@@ -179,6 +179,33 @@ function installation(update: Update): { bundle: string | null; blocker: string 
   return { bundle: blocker || !update.archive ? null : bundle, blocker }
 }
 
+/** Install the update when the app can replace itself, else open its download page. */
+async function installOrOpen(update: Update) {
+  const { bundle } = installation(update)
+  if (bundle) await installUpdate(update, bundle)
+  else void shell.openExternal(update.notesUrl)
+}
+
+/** Whether a request came from the app's own page, not from a page embedded in it. */
+const fromOwnPage = (event: IpcMainInvokeEvent) => !!window && event.senderFrame === window.webContents.mainFrame
+
+/**
+ * "Check for updates" in Settings: the page says what was found in the user's language, so
+ * nothing is asked here; it then asks to install the update (or to open its download page).
+ */
+function offerUpdates() {
+  ipcMain.handle('check-for-updates', async (event) => {
+    if (!fromOwnPage(event)) return null
+    const update = await latestUpdate()
+    return update && { version: update.version, installable: installation(update).bundle !== null }
+  })
+  ipcMain.handle('install-update', async (event) => {
+    if (!fromOwnPage(event) || updating) return
+    const update = await latestUpdate()
+    if (update) await installOrOpen(update)
+  })
+}
+
 /** Look for a newer release. `manual` is true when the user asked, so every outcome is reported. */
 async function checkForUpdates(manual: boolean) {
   if (updating) return
@@ -309,6 +336,7 @@ function setMenu() {
 
 async function main() {
   setMenu()
+  offerUpdates()
   // Left over from the update that installed this version.
   void rm(join(app.getPath('userData'), 'updates'), { recursive: true, force: true })
   const uv = findUv({
@@ -339,7 +367,14 @@ async function main() {
       .then(() => systemPreferences.askForMediaAccess('camera'))
   }
 
-  window = new BrowserWindow({ width: 1280, height: 860, minWidth: 800, minHeight: 600, title: 'SOS My Interview' })
+  window = new BrowserWindow({
+    width: 1280,
+    height: 860,
+    minWidth: 800,
+    minHeight: 600,
+    title: 'SOS My Interview',
+    webPreferences: { preload: join(__dirname, 'preload.js') },
+  })
   window.on('closed', () => (window = null))
   // Links to job postings open in the regular browser, not inside the app.
   window.webContents.setWindowOpenHandler(({ url }) => {

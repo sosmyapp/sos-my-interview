@@ -77,9 +77,10 @@ Mac uses uv, `~/.cache/uv`.
 ### Updates
 From version 0.3.0 on, the app asks GitHub for the latest release when it starts. When there is a
 newer one, it offers to update: one click downloads it, replaces the app, and opens it again, with
-your interviews and settings kept. You can also choose **SOS My Interview → Check for Updates…**.
-The **Settings** page shows the version you have and can check for a newer one too, with a link to
-its release page.
+your interviews and settings kept. You can also choose **SOS My Interview → Check for Updates…**,
+or **Check for updates** at the bottom of Settings, which also shows the version you have and says
+what it found in your language, with a button to update and restart. In a browser it gives a link
+to download the new version.
 
 Version 0.9.0 and older cannot install newer versions by themselves, because the project moved to a
 new address. Install the [latest release](https://github.com/sosmyapp/sos-my-interview/releases/latest)

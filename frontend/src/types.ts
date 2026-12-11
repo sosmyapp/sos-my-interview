@@ -172,3 +172,24 @@ export interface LatestVersion {
   /** Whether it is later than the version running. */
   newer: boolean
 }
+
+/** A newer release, and how to get it. */
+export interface Release {
+  version: string
+  /** The page to download it from; null in the desktop app, which gets it itself. */
+  url: string | null
+  /** Whether the desktop app can install it and restart, rather than open its download page. */
+  installable: boolean
+}
+
+declare global {
+  interface Window {
+    /** What the desktop app does for the page (see desktop/src/preload.ts); missing in a browser. */
+    desktop?: {
+      /** The newer release, if any, and whether the app can install it itself. */
+      checkForUpdates?(): Promise<{ version: string; installable: boolean } | null>
+      /** Installs the newer release and restarts, or opens its download page. */
+      installUpdate?(): Promise<void>
+    }
+  }
+}
