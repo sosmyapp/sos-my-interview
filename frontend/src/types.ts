@@ -159,3 +159,12 @@ export interface OtherApp {
   icon: string | null
   platforms: string[]
 }
+
+/** The latest release on GitHub. */
+export interface LatestVersion {
+  version: string
+  /** The release page, where its changes are listed and the installers can be downloaded. */
+  url: string
+  /** Whether it is later than the version running. */
+  newer: boolean
+}

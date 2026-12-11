@@ -6,6 +6,7 @@ import { t, voiceLabel } from '../i18n'
 import { shareAddress, shareLink, tagged } from '../share'
 import { useOtherAppsStore } from '../stores/otherApps'
 import { LANGUAGES, useSettingsStore } from '../stores/settings'
+import { useVersionStore } from '../stores/version'
 import type { EnglishLevel, LLMSettings, Theme } from '../types'
 
 // `prefix` is the provider name LiteLLM expects in front of the model.
@@ -161,8 +162,12 @@ watch(
   { immediate: true },
 )
 
+// The version running; GitHub is asked for a later one only when the user checks.
+const version = useVersionStore()
+
 onMounted(async () => {
   void store.loadVoices()
+  void version.load()
   await store.loadLLM()
   if (store.llm) show(store.llm)
 })
@@ -369,6 +374,35 @@ onMounted(async () => {
             </a>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <section class="card mt-4 bg-base-100 shadow-sm">
+      <div class="card-body gap-4">
+        <div>
+          <h2 class="card-title">{{ t('settings.version') }}</h2>
+          <p v-if="version.current" class="text-sm text-base-content/70">
+            {{ t('settings.versionCurrent', { version: version.current }) }}
+          </p>
+        </div>
+        <div>
+          <button class="btn btn-sm" :disabled="version.status === 'checking'" @click="version.check()">
+            <span v-if="version.status === 'checking'" class="loading loading-spinner loading-xs"></span>
+            {{ version.status === 'checking' ? t('settings.versionChecking') : t('settings.versionCheck') }}
+          </button>
+        </div>
+        <div v-if="version.status === 'upToDate'" role="status" class="alert alert-success alert-soft">
+          {{ t('settings.versionUpToDate') }}
+        </div>
+        <div v-if="version.status === 'newer' && version.latest" role="status" class="alert alert-info alert-soft">
+          <span>{{ t('settings.versionNewer', { version: version.latest.version }) }}</span>
+          <a class="btn btn-sm btn-primary" :href="version.latest.url" target="_blank" rel="noreferrer">
+            {{ t('settings.versionDownload') }}
+          </a>
+        </div>
+        <div v-if="version.status === 'failed'" role="alert" class="alert alert-error alert-soft">
+          {{ t('settings.versionFailed', { error: version.error }) }}
+        </div>
       </div>
     </section>
 
