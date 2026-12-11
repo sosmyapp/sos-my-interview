@@ -102,6 +102,11 @@ const ko: Record<keyof typeof en, string> = {
   'posting.companyInfo': '회사 정보',
   'posting.companyInfoBody':
     '회사 소개 자료나 최근 소식처럼 회사에 관해 모은 내용입니다. 이 공고의 질문, 꼬리 질문, 피드백에 반영합니다.',
+  'posting.questionsToAsk': '내가 할 질문',
+  'posting.questionsToAskBody':
+    '면접은 보통 “Do you have any questions for us?”로 끝납니다. 공고, 회사 정보, 지원 서류를 바탕으로 이때 할 수 있는 질문을 씁니다.',
+  'posting.writeQuestionsToAsk': '질문 쓰기',
+  'posting.rewriteQuestionsToAsk': '내가 할 질문 다시 쓰기',
   'posting.rewrite': '질문 다시 쓰기',
   'posting.write': '질문 쓰기',
 

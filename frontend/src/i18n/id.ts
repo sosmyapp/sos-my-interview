@@ -106,6 +106,11 @@ const id: Record<keyof typeof en, string> = {
   'posting.companyInfo': 'Informasi perusahaan',
   'posting.companyInfoBody':
     'Hal yang Anda ketahui tentang perusahaan, seperti profil perusahaan atau berita terbaru. Pertanyaan, pertanyaan lanjutan, dan masukan untuk lowongan ini memakainya sebagai acuan.',
+  'posting.questionsToAsk': 'Pertanyaan Anda',
+  'posting.questionsToAskBody':
+    'Wawancara sering diakhiri dengan “Do you have any questions for us?”. Berikut pertanyaan yang bisa Anda ajukan, ditulis berdasarkan lowongan, informasi perusahaan, dan lamaran Anda.',
+  'posting.writeQuestionsToAsk': 'Tulis pertanyaan',
+  'posting.rewriteQuestionsToAsk': 'Tulis ulang pertanyaan Anda',
   'posting.rewrite': 'Tulis ulang pertanyaan',
   'posting.write': 'Tulis pertanyaan',
 

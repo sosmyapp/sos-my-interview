@@ -104,6 +104,11 @@ const ja: Record<keyof typeof en, string> = {
   'posting.companyInfo': '会社情報',
   'posting.companyInfoBody':
     '会社紹介の資料や最近のニュースなど、会社について集めた内容です。この求人の質問、深掘り質問、フィードバックに反映されます。',
+  'posting.questionsToAsk': 'こちらからの質問',
+  'posting.questionsToAskBody':
+    '面接はよく「Do you have any questions for us?」で終わります。求人、会社情報、応募書類をもとに、そのときにできる質問を書きます。',
+  'posting.writeQuestionsToAsk': '質問を書く',
+  'posting.rewriteQuestionsToAsk': 'こちらからの質問を書き直す',
   'posting.rewrite': '質問を作り直す',
   'posting.write': '質問を作成',
 

@@ -108,6 +108,11 @@ const it: Record<keyof typeof en, string> = {
   'posting.companyInfo': 'Informazioni sull\'azienda',
   'posting.companyInfoBody':
     'Ciò che sai dell\'azienda, come la sua presentazione o le notizie recenti. Domande, domande di approfondimento e feedback per questo annuncio ne tengono conto.',
+  'posting.questionsToAsk': 'Le tue domande',
+  'posting.questionsToAskBody':
+    'I colloqui spesso finiscono con “Do you have any questions for us?”. Ecco domande che potresti fare, scritte a partire dall’annuncio, dalle informazioni sull’azienda e dalla tua candidatura.',
+  'posting.writeQuestionsToAsk': 'Scrivi domande',
+  'posting.rewriteQuestionsToAsk': 'Riscrivi le tue domande',
   'posting.rewrite': 'Riscrivi le domande',
   'posting.write': 'Scrivi le domande',
 

@@ -102,6 +102,11 @@ export default {
   'posting.companyInfo': 'Company information',
   'posting.companyInfoBody':
     'What you know about the company, such as its own introduction or recent news. Questions, follow-ups, and feedback for this posting draw on it.',
+  'posting.questionsToAsk': 'Questions to ask',
+  'posting.questionsToAskBody':
+    'Interviews often end with “Do you have any questions for us?”. These are questions you could ask, written from the posting, the company information, and your application.',
+  'posting.writeQuestionsToAsk': 'Write questions',
+  'posting.rewriteQuestionsToAsk': 'Rewrite questions to ask',
   'posting.rewrite': 'Rewrite questions',
   'posting.write': 'Write questions',
 

@@ -100,6 +100,11 @@ const zhHans: Record<keyof typeof en, string> = {
   'posting.companyInfo': '公司信息',
   'posting.companyInfoBody':
     '你收集的公司资料，比如公司介绍或近期新闻。这则招聘信息的问题、追问和反馈都会参考它。',
+  'posting.questionsToAsk': '我要问的问题',
+  'posting.questionsToAskBody':
+    '面试常以“Do you have any questions for us?”结尾。根据招聘信息、公司信息和你的申请材料，写出这时可以问的问题。',
+  'posting.writeQuestionsToAsk': '写问题',
+  'posting.rewriteQuestionsToAsk': '重写我要问的问题',
   'posting.rewrite': '重新生成问题',
   'posting.write': '生成问题',
 

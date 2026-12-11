@@ -104,6 +104,11 @@ const tr: Record<keyof typeof en, string> = {
   'posting.companyInfo': 'Şirket bilgileri',
   'posting.companyInfoBody':
     'Şirket hakkında bildikleriniz, örneğin şirketin kendi tanıtımı veya son haberler. Bu ilanın soruları, ek soruları ve geri bildirimleri bunu dikkate alır.',
+  'posting.questionsToAsk': 'Sizin sorularınız',
+  'posting.questionsToAskBody':
+    'Mülakatlar genellikle “Do you have any questions for us?” ile biter. İlan, şirket bilgileri ve başvurunuza göre o an sorabileceğiniz sorular burada.',
+  'posting.writeQuestionsToAsk': 'Soruları yaz',
+  'posting.rewriteQuestionsToAsk': 'Sorularınızı yeniden yaz',
   'posting.rewrite': 'Soruları yeniden yaz',
   'posting.write': 'Soruları yaz',
 
