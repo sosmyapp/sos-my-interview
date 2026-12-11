@@ -105,6 +105,11 @@ const uk: Record<keyof typeof en, string> = {
   'posting.companyInfo': 'Інформація про компанію',
   'posting.companyInfoBody':
     'Те, що ви знаєте про компанію, наприклад її власна презентація чи останні новини. Запитання, уточнювальні запитання та відгуки щодо цієї вакансії враховують це.',
+  'posting.questionsToAsk': 'Ваші запитання',
+  'posting.questionsToAskBody':
+    'Співбесіди часто закінчуються запитанням «Do you have any questions for us?». Тут запитання, які ви можете поставити, складені за вакансією, інформацією про компанію та вашими документами.',
+  'posting.writeQuestionsToAsk': 'Скласти запитання',
+  'posting.rewriteQuestionsToAsk': 'Скласти ваші запитання заново',
   'posting.rewrite': 'Написати запитання наново',
   'posting.write': 'Написати запитання',
 

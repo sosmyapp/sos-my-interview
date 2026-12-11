@@ -25,6 +25,17 @@ def writing_guide() -> str:
     )
 
 
+def saying_guide() -> str:
+    """For questions the candidate asks aloud themselves: worded for the level; "" without a level."""
+    level = english_level()
+    if not level:
+        return ""
+    return (
+        f"The candidate's English is at CEFR level {level}: word each question so that they "
+        "can say it aloud themselves, with vocabulary and sentence structure at that level.\n\n"
+    )
+
+
 def asking_guide() -> str:
     """For questions read aloud: worded for the level; "" without a level."""
     level = english_level()

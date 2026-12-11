@@ -110,6 +110,11 @@ const de: Record<keyof typeof en, string> = {
   'posting.companyInfo': 'Informationen zum Unternehmen',
   'posting.companyInfoBody':
     'Was du über das Unternehmen weißt, etwa seine eigene Vorstellung oder aktuelle Nachrichten. Fragen, Nachfragen und Feedback zu dieser Stelle greifen darauf zurück.',
+  'posting.questionsToAsk': 'Deine Fragen',
+  'posting.questionsToAskBody':
+    'Vorstellungsgespräche enden oft mit „Do you have any questions for us?“. Hier stehen Fragen, die du dann stellen kannst, geschrieben aus der Stelle, den Informationen zum Unternehmen und deiner Bewerbung.',
+  'posting.writeQuestionsToAsk': 'Fragen schreiben',
+  'posting.rewriteQuestionsToAsk': 'Deine Fragen neu schreiben',
   'posting.rewrite': 'Fragen neu schreiben',
   'posting.write': 'Fragen schreiben',
 

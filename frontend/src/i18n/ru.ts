@@ -105,6 +105,11 @@ const ru: Record<keyof typeof en, string> = {
   'posting.companyInfo': 'Информация о компании',
   'posting.companyInfoBody':
     'То, что вы знаете о компании, например её собственная презентация или последние новости. Вопросы, уточняющие вопросы и отзывы по этой вакансии учитывают это.',
+  'posting.questionsToAsk': 'Ваши вопросы',
+  'posting.questionsToAskBody':
+    'Собеседования часто заканчиваются вопросом «Do you have any questions for us?». Здесь вопросы, которые вы можете задать, составленные по вакансии, информации о компании и вашим документам.',
+  'posting.writeQuestionsToAsk': 'Составить вопросы',
+  'posting.rewriteQuestionsToAsk': 'Составить ваши вопросы заново',
   'posting.rewrite': 'Написать вопросы заново',
   'posting.write': 'Написать вопросы',
 

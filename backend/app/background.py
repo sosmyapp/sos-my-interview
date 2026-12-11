@@ -9,11 +9,12 @@ from typing import Literal
 import lxml.html
 import trafilatura
 from fastapi import APIRouter, Form, HTTPException, UploadFile
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from pypdf import PdfReader
 
 from .db import get_connection
 from .llm import LLMError
+from .questions_to_ask import QuestionToAsk, generate_questions_to_ask
 from .tailored import Difficulty, generate_questions
 
 # Upper bound on what is stored and sent to the LLM per document.
@@ -106,9 +107,19 @@ class Posting(BaseModel):
     # What the user gathered about the company, such as its own introduction.
     company_info_text: str | None = None
     company_info_filename: str | None = None
+    # Questions the user can ask the interviewer, written on request.
+    questions_to_ask: list[QuestionToAsk] = []
     question_count: int = 0
     # Set when the posting was saved but its questions could not be generated.
     warning: str | None = None
+
+    @field_validator("questions_to_ask", mode="before")
+    @classmethod
+    def _from_json(cls, value):
+        """The database keeps the list as JSON, or NULL before any were written."""
+        if value is None:
+            return []
+        return json.loads(value) if isinstance(value, str) else value
 
 
 class PostingCreate(BaseModel):
@@ -298,6 +309,25 @@ def regenerate_questions(posting_id: int, difficulty: Difficulty = "standard") -
         raise HTTPException(status_code=502, detail=str(e)) from e
 
 
+@router.post("/postings/{posting_id}/questions-to-ask", response_model=Posting)
+def write_questions_to_ask(posting_id: int) -> Posting:
+    """Write the questions the user can ask the interviewer, replacing the old ones."""
+    with get_connection() as conn:
+        posting = _get_posting(conn, posting_id)
+        resume = _resume_for(conn, posting)
+    # The model call takes seconds; do it outside the database transaction.
+    try:
+        questions = generate_questions_to_ask(_background_sections(posting, resume))
+    except LLMError as e:
+        raise HTTPException(status_code=502, detail=str(e)) from e
+    with get_connection() as conn:
+        conn.execute(
+            "UPDATE job_postings SET questions_to_ask = ? WHERE id = ?",
+            (json.dumps([q.model_dump() for q in questions], ensure_ascii=False), posting_id),
+        )
+        return _get_posting(conn, posting_id)
+
+
 @router.put("/postings/{posting_id}", response_model=Posting)
 def update_posting(posting_id: int, body: PostingUpdate) -> Posting:
     with get_connection() as conn:
@@ -368,6 +398,11 @@ def candidate_background(question_id: int | None = None) -> str:
         else:
             common = conn.execute("SELECT text FROM resume WHERE id = 1").fetchone()
             resume = common["text"] if common else None
+    return _background_sections(posting, resume)
+
+
+def _background_sections(posting: Posting | None, resume: str | None) -> str:
+    """A posting, its company information, a résumé, and a cover letter, as a prompt section."""
     sections = []
     if posting:
         sections.append(f"<job_posting title={posting.title!r}>\n{posting.text}\n</job_posting>")

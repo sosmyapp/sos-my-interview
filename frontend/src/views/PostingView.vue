@@ -63,6 +63,19 @@ async function run(action: () => Promise<void>) {
   }
 }
 
+// Which button's request is running, so only that button shows a spinner.
+const writingToAsk = ref(false)
+
+const writeQuestionsToAsk = () =>
+  run(async () => {
+    writingToAsk.value = true
+    try {
+      posting.value = await api<Posting>(`/postings/${props.id}/questions-to-ask`, { method: 'POST' })
+    } finally {
+      writingToAsk.value = false
+    }
+  })
+
 const rewrite = () => {
   const answered = store.forPosting(props.id).some((q) => store.attemptsFor(q.id).length)
   const warning = answered
@@ -244,11 +257,35 @@ onMounted(async () => {
       <div class="mt-6 mb-2 flex flex-wrap items-center justify-end gap-2">
         <DifficultySelect v-model="difficulty" :disabled="busy" />
         <button class="btn btn-sm" :disabled="busy" @click="rewrite">
-          <span v-if="busy" class="loading loading-spinner loading-xs"></span>
+          <span v-if="busy && !writingToAsk" class="loading loading-spinner loading-xs"></span>
           {{ store.forPosting(id).length ? t('posting.rewrite') : t('posting.write') }}
         </button>
       </div>
       <QuestionList :title="t('questions.forPosting')" :questions="store.forPosting(id)" />
+
+      <div class="card mt-6 bg-base-100 shadow-sm">
+        <div class="card-body gap-4">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="flex-1">
+              <h2 class="card-title text-base">{{ t('posting.questionsToAsk') }}</h2>
+              <p class="text-sm text-base-content/60">{{ t('posting.questionsToAskBody') }}</p>
+            </div>
+            <button class="btn btn-sm" :disabled="busy" @click="writeQuestionsToAsk">
+              <span v-if="writingToAsk" class="loading loading-spinner loading-xs"></span>
+              {{ posting.questions_to_ask.length ? t('posting.rewriteQuestionsToAsk') : t('posting.writeQuestionsToAsk') }}
+            </button>
+          </div>
+          <ol v-if="posting.questions_to_ask.length" class="grid gap-3">
+            <li v-for="(q, i) in posting.questions_to_ask" :key="i" class="flex gap-3">
+              <span class="w-6 text-right tabular-nums opacity-50">{{ i + 1 }}</span>
+              <div class="flex-1">
+                <p class="font-medium">{{ q.question }}</p>
+                <p v-if="q.reason" class="mt-1 text-sm text-base-content/60">{{ q.reason }}</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
     </template>
   </main>
 </template>

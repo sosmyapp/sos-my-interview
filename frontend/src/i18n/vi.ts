@@ -106,6 +106,11 @@ const vi: Record<keyof typeof en, string> = {
   'posting.companyInfo': 'Thông tin công ty',
   'posting.companyInfoBody':
     'Những gì bạn biết về công ty, như phần giới thiệu của công ty hoặc tin tức gần đây. Câu hỏi, câu hỏi nối tiếp và nhận xét cho tin tuyển dụng này sẽ dựa vào đó.',
+  'posting.questionsToAsk': 'Câu hỏi của bạn',
+  'posting.questionsToAskBody':
+    'Phỏng vấn thường kết thúc bằng “Do you have any questions for us?”. Đây là những câu bạn có thể hỏi, được viết dựa trên tin tuyển dụng, thông tin công ty và hồ sơ của bạn.',
+  'posting.writeQuestionsToAsk': 'Viết câu hỏi',
+  'posting.rewriteQuestionsToAsk': 'Viết lại câu hỏi của bạn',
   'posting.rewrite': 'Viết lại câu hỏi',
   'posting.write': 'Viết câu hỏi',
 

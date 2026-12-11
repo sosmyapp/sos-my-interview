@@ -25,6 +25,8 @@ export interface Posting {
   cover_letter_filename: string | null
   company_info_text: string | null
   company_info_filename: string | null
+  /** Questions the user can ask the interviewer; empty until written. */
+  questions_to_ask: { question: string; reason: string }[]
   question_count: number
   warning: string | null
 }

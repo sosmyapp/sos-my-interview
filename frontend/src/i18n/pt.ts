@@ -106,6 +106,11 @@ const pt: Record<keyof typeof en, string> = {
   'posting.companyInfo': 'Informações da empresa',
   'posting.companyInfoBody':
     'O que você sabe sobre a empresa, como a apresentação dela ou notícias recentes. As perguntas, perguntas de aprofundamento e o feedback desta vaga se baseiam nisso.',
+  'posting.questionsToAsk': 'Suas perguntas',
+  'posting.questionsToAskBody':
+    'As entrevistas costumam terminar com “Do you have any questions for us?”. Aqui estão perguntas que você pode fazer, escritas com base na vaga, nas informações da empresa e na sua candidatura.',
+  'posting.writeQuestionsToAsk': 'Escrever perguntas',
+  'posting.rewriteQuestionsToAsk': 'Reescrever suas perguntas',
   'posting.rewrite': 'Reescrever as perguntas',
   'posting.write': 'Escrever as perguntas',
 

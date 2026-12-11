@@ -109,6 +109,11 @@ const pl: Record<keyof typeof en, string> = {
   'posting.companyInfo': 'Informacje o firmie',
   'posting.companyInfoBody':
     'To, co wiesz o firmie, na przykład jej prezentacja lub najnowsze wiadomości. Pytania, pytania pogłębiające i informacje zwrotne dla tej oferty biorą to pod uwagę.',
+  'posting.questionsToAsk': 'Twoje pytania',
+  'posting.questionsToAskBody':
+    'Rozmowy często kończą się pytaniem „Do you have any questions for us?”. Oto pytania, które możesz wtedy zadać, napisane na podstawie oferty, informacji o firmie i Twojej aplikacji.',
+  'posting.writeQuestionsToAsk': 'Napisz pytania',
+  'posting.rewriteQuestionsToAsk': 'Napisz swoje pytania od nowa',
   'posting.rewrite': 'Napisz pytania od nowa',
   'posting.write': 'Napisz pytania',
 

@@ -100,6 +100,11 @@ const zhHant: Record<keyof typeof en, string> = {
   'posting.companyInfo': '公司資訊',
   'posting.companyInfoBody':
     '你蒐集的公司資料，例如公司介紹或近期新聞。這個職缺的問題、追問和回饋都會參考它。',
+  'posting.questionsToAsk': '我要問的問題',
+  'posting.questionsToAskBody':
+    '面試常以「Do you have any questions for us?」結尾。根據職缺、公司資訊和你的申請資料，寫出這時可以問的問題。',
+  'posting.writeQuestionsToAsk': '寫問題',
+  'posting.rewriteQuestionsToAsk': '重寫我要問的問題',
   'posting.rewrite': '重新撰寫問題',
   'posting.write': '撰寫問題',
 

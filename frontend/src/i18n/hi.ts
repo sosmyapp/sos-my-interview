@@ -105,6 +105,11 @@ const hi: Record<keyof typeof en, string> = {
   'posting.companyInfo': 'कंपनी की जानकारी',
   'posting.companyInfoBody':
     'कंपनी के बारे में आप जो जानते हैं, जैसे उसका अपना परिचय या हाल की खबरें। इस नौकरी के प्रश्न, अनुवर्ती प्रश्न और फ़ीडबैक इसे ध्यान में रखते हैं।',
+  'posting.questionsToAsk': 'आपके प्रश्न',
+  'posting.questionsToAskBody':
+    'इंटरव्यू अक्सर “Do you have any questions for us?” पर खत्म होते हैं। ये वे प्रश्न हैं जो आप तब पूछ सकते हैं, जो नौकरी के विज्ञापन, कंपनी की जानकारी और आपके आवेदन के आधार पर लिखे गए हैं।',
+  'posting.writeQuestionsToAsk': 'प्रश्न लिखें',
+  'posting.rewriteQuestionsToAsk': 'अपने प्रश्न फिर से लिखें',
   'posting.rewrite': 'सवाल दोबारा लिखवाएं',
   'posting.write': 'सवाल लिखवाएं',
 

@@ -102,6 +102,11 @@ const th: Record<keyof typeof en, string> = {
   'posting.companyInfo': 'ข้อมูลบริษัท',
   'posting.companyInfoBody':
     'สิ่งที่คุณรู้เกี่ยวกับบริษัท เช่น เอกสารแนะนำบริษัทหรือข่าวล่าสุด คำถาม คำถามต่อเนื่อง และคำติชมของประกาศงานนี้จะอ้างอิงข้อมูลนี้',
+  'posting.questionsToAsk': 'คำถามของคุณ',
+  'posting.questionsToAskBody':
+    'การสัมภาษณ์มักจบด้วย “Do you have any questions for us?” นี่คือคำถามที่คุณถามได้ในตอนนั้น เขียนจากประกาศงาน ข้อมูลบริษัท และเอกสารสมัครงานของคุณ',
+  'posting.writeQuestionsToAsk': 'เขียนคำถาม',
+  'posting.rewriteQuestionsToAsk': 'เขียนคำถามของคุณใหม่',
   'posting.rewrite': 'เขียนคำถามใหม่',
   'posting.write': 'เขียนคำถาม',
 

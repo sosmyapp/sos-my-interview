@@ -105,6 +105,11 @@ const bn: Record<keyof typeof en, string> = {
   'posting.companyInfo': 'কোম্পানির তথ্য',
   'posting.companyInfoBody':
     'কোম্পানি সম্পর্কে আপনি যা জানেন, যেমন কোম্পানির নিজস্ব পরিচিতি বা সাম্প্রতিক খবর। এই চাকরির প্রশ্ন, পরবর্তী প্রশ্ন ও মতামত এটি বিবেচনা করে।',
+  'posting.questionsToAsk': 'আপনার প্রশ্ন',
+  'posting.questionsToAskBody':
+    'ইন্টারভিউ প্রায়ই “Do you have any questions for us?” দিয়ে শেষ হয়। চাকরির বিজ্ঞপ্তি, কোম্পানির তথ্য ও আপনার আবেদনের ভিত্তিতে তখন যে প্রশ্ন করতে পারেন সেগুলো এখানে লেখা হয়।',
+  'posting.writeQuestionsToAsk': 'প্রশ্ন লিখুন',
+  'posting.rewriteQuestionsToAsk': 'আপনার প্রশ্ন আবার লিখুন',
   'posting.rewrite': 'প্রশ্ন নতুন করে লেখান',
   'posting.write': 'প্রশ্ন লেখান',
 

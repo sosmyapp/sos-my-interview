@@ -106,6 +106,11 @@ const es: Record<keyof typeof en, string> = {
   'posting.companyInfo': 'Información de la empresa',
   'posting.companyInfoBody':
     'Lo que sabes de la empresa, como su propia presentación o noticias recientes. Las preguntas, repreguntas y comentarios de esta oferta se basan en ello.',
+  'posting.questionsToAsk': 'Tus preguntas',
+  'posting.questionsToAskBody':
+    'Las entrevistas suelen terminar con “Do you have any questions for us?”. Aquí hay preguntas que podrías hacer, escritas a partir de la oferta, la información de la empresa y tu candidatura.',
+  'posting.writeQuestionsToAsk': 'Escribir preguntas',
+  'posting.rewriteQuestionsToAsk': 'Reescribir tus preguntas',
   'posting.rewrite': 'Reescribir las preguntas',
   'posting.write': 'Escribir las preguntas',
 
