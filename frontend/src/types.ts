@@ -23,6 +23,8 @@ export interface Posting {
   resume_filename: string | null
   cover_letter_text: string | null
   cover_letter_filename: string | null
+  company_info_text: string | null
+  company_info_filename: string | null
   question_count: number
   warning: string | null
 }

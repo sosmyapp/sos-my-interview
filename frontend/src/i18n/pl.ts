@@ -106,6 +106,9 @@ const pl: Record<keyof typeof en, string> = {
   'posting.view': '(zobacz)',
   'posting.useOwn': 'Użyj CV napisanego pod to ogłoszenie',
   'posting.coverLetter': 'List motywacyjny',
+  'posting.companyInfo': 'Informacje o firmie',
+  'posting.companyInfoBody':
+    'To, co wiesz o firmie, na przykład jej prezentacja lub najnowsze wiadomości. Pytania, pytania pogłębiające i informacje zwrotne dla tej oferty biorą to pod uwagę.',
   'posting.rewrite': 'Napisz pytania od nowa',
   'posting.write': 'Napisz pytania',
 

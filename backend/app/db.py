@@ -80,10 +80,17 @@ def init_db() -> None:
             )
             """
         )
-        # Application documents written for one posting; NULL means "not set" (the common
-        # résumé is used, and there is no cover letter).
+        # Documents for one posting; NULL means "not set" (the common résumé is used, and
+        # there is no cover letter or company information).
         columns = {row["name"] for row in conn.execute("PRAGMA table_info(job_postings)")}
-        for column in ("resume_text", "resume_filename", "cover_letter_text", "cover_letter_filename"):
+        for column in (
+            "resume_text",
+            "resume_filename",
+            "cover_letter_text",
+            "cover_letter_filename",
+            "company_info_text",
+            "company_info_filename",
+        ):
             if column not in columns:
                 conn.execute(f"ALTER TABLE job_postings ADD COLUMN {column} TEXT")
         conn.execute("CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)")

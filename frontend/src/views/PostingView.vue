@@ -26,7 +26,7 @@ const draft = ref<{ title: string; text: string } | null>(null)
 // Whether the "résumé for this posting" editor is open before anything is saved in it.
 const ownResume = ref(false)
 
-type DocumentKind = 'resume' | 'cover_letter'
+type DocumentKind = 'resume' | 'cover_letter' | 'company_info'
 
 const saveDocument = (kind: DocumentKind, body: FormData) =>
   run(async () => {
@@ -164,6 +164,25 @@ onMounted(async () => {
               </button>
             </div>
           </template>
+        </div>
+      </div>
+
+      <div class="card mt-4 bg-base-100 shadow-sm">
+        <div class="card-body gap-4">
+          <div>
+            <h2 class="card-title text-base">
+              {{ t('posting.companyInfo') }}
+              <span class="text-sm font-normal text-base-content/60">{{ t('common.optional') }}</span>
+            </h2>
+            <p class="text-sm text-base-content/60">{{ t('posting.companyInfoBody') }}</p>
+          </div>
+          <DocumentEditor
+            :text="posting.company_info_text"
+            :filename="posting.company_info_filename"
+            :disabled="busy"
+            @save="saveDocument('company_info', $event)"
+            @remove="removeDocument('company_info')"
+          />
         </div>
       </div>
 

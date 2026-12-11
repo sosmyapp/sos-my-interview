@@ -99,6 +99,9 @@ const th: Record<keyof typeof en, string> = {
   'posting.view': '(ดู)',
   'posting.useOwn': 'ใช้เรซูเม่ที่เขียนสำหรับประกาศนี้',
   'posting.coverLetter': 'จดหมายสมัครงาน',
+  'posting.companyInfo': 'ข้อมูลบริษัท',
+  'posting.companyInfoBody':
+    'สิ่งที่คุณรู้เกี่ยวกับบริษัท เช่น เอกสารแนะนำบริษัทหรือข่าวล่าสุด คำถาม คำถามต่อเนื่อง และคำติชมของประกาศงานนี้จะอ้างอิงข้อมูลนี้',
   'posting.rewrite': 'เขียนคำถามใหม่',
   'posting.write': 'เขียนคำถาม',
 

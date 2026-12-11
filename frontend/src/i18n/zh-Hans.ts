@@ -97,6 +97,9 @@ const zhHans: Record<keyof typeof en, string> = {
   'posting.view': '（查看）',
   'posting.useOwn': '使用为这则招聘信息写的简历',
   'posting.coverLetter': '求职信',
+  'posting.companyInfo': '公司信息',
+  'posting.companyInfoBody':
+    '你收集的公司资料，比如公司介绍或近期新闻。这则招聘信息的问题、追问和反馈都会参考它。',
   'posting.rewrite': '重新生成问题',
   'posting.write': '生成问题',
 

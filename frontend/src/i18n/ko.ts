@@ -99,6 +99,9 @@ const ko: Record<keyof typeof en, string> = {
   'posting.view': '(보기)',
   'posting.useOwn': '이 공고용으로 쓴 이력서 사용',
   'posting.coverLetter': '자기소개서',
+  'posting.companyInfo': '회사 정보',
+  'posting.companyInfoBody':
+    '회사 소개 자료나 최근 소식처럼 회사에 관해 모은 내용입니다. 이 공고의 질문, 꼬리 질문, 피드백에 반영합니다.',
   'posting.rewrite': '질문 다시 쓰기',
   'posting.write': '질문 쓰기',
 

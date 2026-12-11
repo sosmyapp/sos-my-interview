@@ -103,6 +103,9 @@ const id: Record<keyof typeof en, string> = {
   'posting.view': '(lihat)',
   'posting.useOwn': 'Pakai CV yang ditulis untuk lowongan ini',
   'posting.coverLetter': 'Surat lamaran',
+  'posting.companyInfo': 'Informasi perusahaan',
+  'posting.companyInfoBody':
+    'Hal yang Anda ketahui tentang perusahaan, seperti profil perusahaan atau berita terbaru. Pertanyaan, pertanyaan lanjutan, dan masukan untuk lowongan ini memakainya sebagai acuan.',
   'posting.rewrite': 'Tulis ulang pertanyaan',
   'posting.write': 'Tulis pertanyaan',
 

@@ -103,6 +103,9 @@ const vi: Record<keyof typeof en, string> = {
   'posting.view': '(xem)',
   'posting.useOwn': 'Dùng CV viết riêng cho tin tuyển dụng này',
   'posting.coverLetter': 'Thư xin việc',
+  'posting.companyInfo': 'Thông tin công ty',
+  'posting.companyInfoBody':
+    'Những gì bạn biết về công ty, như phần giới thiệu của công ty hoặc tin tức gần đây. Câu hỏi, câu hỏi nối tiếp và nhận xét cho tin tuyển dụng này sẽ dựa vào đó.',
   'posting.rewrite': 'Viết lại câu hỏi',
   'posting.write': 'Viết câu hỏi',
 

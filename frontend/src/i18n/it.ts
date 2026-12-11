@@ -105,6 +105,9 @@ const it: Record<keyof typeof en, string> = {
   'posting.view': '(vedi)',
   'posting.useOwn': 'Usa un curriculum scritto per questo annuncio',
   'posting.coverLetter': 'Lettera di presentazione',
+  'posting.companyInfo': 'Informazioni sull\'azienda',
+  'posting.companyInfoBody':
+    'Ciò che sai dell\'azienda, come la sua presentazione o le notizie recenti. Domande, domande di approfondimento e feedback per questo annuncio ne tengono conto.',
   'posting.rewrite': 'Riscrivi le domande',
   'posting.write': 'Scrivi le domande',
 

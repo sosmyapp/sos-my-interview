@@ -102,6 +102,9 @@ const hi: Record<keyof typeof en, string> = {
   'posting.view': '(देखें)',
   'posting.useOwn': 'इस विज्ञापन के लिए लिखा गया रेज़्यूमे इस्तेमाल करें',
   'posting.coverLetter': 'कवर लेटर',
+  'posting.companyInfo': 'कंपनी की जानकारी',
+  'posting.companyInfoBody':
+    'कंपनी के बारे में आप जो जानते हैं, जैसे उसका अपना परिचय या हाल की खबरें। इस नौकरी के प्रश्न, अनुवर्ती प्रश्न और फ़ीडबैक इसे ध्यान में रखते हैं।',
   'posting.rewrite': 'सवाल दोबारा लिखवाएं',
   'posting.write': 'सवाल लिखवाएं',
 

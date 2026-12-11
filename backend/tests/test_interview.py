@@ -111,3 +111,10 @@ def test_tailored_questions_are_worded_for_the_level(client, model):
     model.reply = json.dumps({"questions": ["Why this role?"]})
     assert tailored.generate_questions("Engineer", "We build payments.", None) == ["Why this role?"]
     assert "CEFR level B2" in model.system
+
+
+def test_tailored_questions_are_given_the_company_info(client, model):
+    model.reply = json.dumps({"questions": ["Why Acme?"]})
+    tailored.generate_questions("Engineer", "We build payments.", None, company_info="Acme makes terminals.")
+    assert "</job_posting>\n\n<company_info>\nAcme makes terminals.\n</company_info>" in model.user
+    assert "company information" in model.system

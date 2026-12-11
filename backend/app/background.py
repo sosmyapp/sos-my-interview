@@ -36,7 +36,7 @@ class Resume(BaseModel):
 
 
 def _read_document(file: UploadFile) -> str:
-    """Extract the text of an uploaded résumé or cover letter."""
+    """Extract the text of an uploaded document."""
     name = (file.filename or "").lower()
     data = file.file.read()
     if name.endswith(".pdf"):
@@ -103,6 +103,9 @@ class Posting(BaseModel):
     resume_filename: str | None = None
     cover_letter_text: str | None = None
     cover_letter_filename: str | None = None
+    # What the user gathered about the company, such as its own introduction.
+    company_info_text: str | None = None
+    company_info_filename: str | None = None
     question_count: int = 0
     # Set when the posting was saved but its questions could not be generated.
     warning: str | None = None
@@ -233,7 +236,12 @@ def _generate_questions(posting_id: int, difficulty: Difficulty) -> Posting:
         resume = _resume_for(conn, posting)
     # The model call takes seconds; do it outside the database transaction.
     questions = generate_questions(
-        posting.title, posting.text, resume, posting.cover_letter_text, difficulty
+        posting.title,
+        posting.text,
+        resume,
+        posting.cover_letter_text,
+        difficulty,
+        company_info=posting.company_info_text,
     )
     with get_connection() as conn:
         _remove_questions(conn, posting_id)
@@ -301,14 +309,14 @@ def update_posting(posting_id: int, body: PostingUpdate) -> Posting:
         return _get_posting(conn, posting_id)
 
 
-DocumentKind = Literal["resume", "cover_letter"]
+DocumentKind = Literal["resume", "cover_letter", "company_info"]
 
 
 @router.put("/postings/{posting_id}/documents/{kind}", response_model=Posting)
 def save_posting_document(
     posting_id: int, kind: DocumentKind, file: UploadFile | None = None, text: str = Form("")
 ) -> Posting:
-    """Set the résumé or cover letter written for this posting, from a file or pasted text."""
+    """Set one of this posting's documents, from a file or pasted text."""
     content = _document_text(file, text)
     with get_connection() as conn:
         _get_posting(conn, posting_id)
@@ -322,7 +330,7 @@ def save_posting_document(
 
 @router.delete("/postings/{posting_id}/documents/{kind}", response_model=Posting)
 def delete_posting_document(posting_id: int, kind: DocumentKind) -> Posting:
-    """Remove a posting's own résumé (falling back to the common one) or its cover letter."""
+    """Remove one of a posting's documents; without its own résumé, the common one is used."""
     with get_connection() as conn:
         _get_posting(conn, posting_id)
         conn.execute(
@@ -363,6 +371,8 @@ def candidate_background(question_id: int | None = None) -> str:
     sections = []
     if posting:
         sections.append(f"<job_posting title={posting.title!r}>\n{posting.text}\n</job_posting>")
+        if posting.company_info_text:
+            sections.append(f"<company_info>\n{posting.company_info_text}\n</company_info>")
     if resume:
         sections.append(f"<resume>\n{resume}\n</resume>")
     if posting and posting.cover_letter_text:
