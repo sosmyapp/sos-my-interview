@@ -1,5 +1,5 @@
 ---
-title: Add company information to a job posting
+title: "feat: add company information to a job posting"
 date: 2026-12-11
 branch: feat/company-info
 request-source: Claude Code chat, 2026-12-11
