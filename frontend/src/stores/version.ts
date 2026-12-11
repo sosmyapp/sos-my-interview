@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { api } from '../api'
-import type { LatestVersion } from '../types'
+import type { LatestVersion, Release } from '../types'
 
 export type VersionStatus = '' | 'checking' | 'upToDate' | 'newer' | 'failed'
 
@@ -10,8 +10,10 @@ export const useVersionStore = defineStore('version', {
     // Empty while unknown.
     current: '',
     status: '' as VersionStatus,
-    latest: null as LatestVersion | null,
+    latest: null as Release | null,
     error: '',
+    // The desktop app is downloading the update; it restarts when done.
+    installing: false,
   }),
   actions: {
     async load() {
@@ -21,17 +23,40 @@ export const useVersionStore = defineStore('version', {
         // Left unknown; the page shows nothing in its place.
       }
     },
-    /** Only when the user asks: it is a request to GitHub. */
+    /** Only when the user asks: it is a request to GitHub. The desktop app is asked itself, since
+     * it is the one that installs the update; elsewhere the backend asks GitHub. */
     async check() {
       this.status = 'checking'
       this.error = ''
       try {
-        this.latest = await api<LatestVersion>('/version/latest')
-        this.status = this.latest.newer ? 'newer' : 'upToDate'
+        this.latest = await findRelease()
+        this.status = this.latest ? 'newer' : 'upToDate'
       } catch (e) {
         this.error = (e as Error).message
         this.status = 'failed'
       }
     },
+    /** In the desktop app: install the update and restart, or open its download page. */
+    async install() {
+      this.installing = true
+      this.error = ''
+      try {
+        await window.desktop?.installUpdate?.()
+      } catch (e) {
+        this.error = (e as Error).message
+      } finally {
+        this.installing = false
+      }
+    },
   },
 })
+
+async function findRelease(): Promise<Release | null> {
+  const desktop = typeof window === 'undefined' ? undefined : window.desktop
+  if (desktop?.checkForUpdates) {
+    const found = await desktop.checkForUpdates()
+    return found && { version: found.version, url: null, installable: found.installable }
+  }
+  const latest = await api<LatestVersion>('/version/latest')
+  return latest.newer ? { version: latest.version, url: latest.url, installable: false } : null
+}
