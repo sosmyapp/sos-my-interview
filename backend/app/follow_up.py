@@ -11,8 +11,8 @@ Ask exactly one follow-up question that digs deeper into the candidate's most re
 answer: probe a vague claim, a missing specific (numbers, their own role, the outcome),
 or the reasoning behind a decision. Do not repeat a question that was already asked.
 
-The message may start with the job posting the candidate is preparing for, their résumé,
-and their cover letter. When they are there, ask what an interviewer hiring for that role would ask: tie
+The message may start with the job posting the candidate is preparing for, information
+about the company, their résumé, and their cover letter. When they are there, ask what an interviewer hiring for that role would ask: tie
 the follow-up to the role's requirements or to a relevant item on the résumé where that
 fits what the candidate just said. Keep digging into the latest answer either way.
 

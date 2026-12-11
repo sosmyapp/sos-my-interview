@@ -15,8 +15,16 @@ def questions(monkeypatch):
     calls = []
     replies = [["How would you design a payment API?", "Tell me about an outage you handled."]]
 
-    def generate(title, posting, resume, cover_letter=None, difficulty="standard"):
-        calls.append({"title": title, "resume": resume, "cover_letter": cover_letter, "difficulty": difficulty})
+    def generate(title, posting, resume, cover_letter=None, difficulty="standard", company_info=None):
+        calls.append(
+            {
+                "title": title,
+                "resume": resume,
+                "cover_letter": cover_letter,
+                "difficulty": difficulty,
+                "company_info": company_info,
+            }
+        )
         return replies[min(len(calls), len(replies)) - 1]
 
     monkeypatch.setattr(background, "generate_questions", generate)
@@ -163,6 +171,19 @@ def test_posting_resume_replaces_the_common_one_for_its_questions(client, questi
     assert client.put(f"{url}/portfolio", data={"text": "x"}).status_code == 422
 
 
+def test_company_info_is_saved_and_used_for_its_questions(client, questions):
+    posting = add_posting(client)
+    url = f"/api/postings/{posting['id']}/documents/company_info"
+
+    saved = client.put(url, files={"file": ("acme.md", b"Acme makes payment terminals.")}).json()
+    assert (saved["company_info_filename"], saved["company_info_text"]) == ("acme.md", "Acme makes payment terminals.")
+    client.post(f"/api/postings/{posting['id']}/questions")
+    assert questions.calls[-1]["company_info"] == "Acme makes payment terminals."
+
+    cleared = client.delete(url).json()
+    assert cleared["company_info_text"] is None and cleared["company_info_filename"] is None
+
+
 def test_deleting_a_posting_removes_its_questions(client, questions):
     posting = add_posting(client)
     assert client.delete(f"/api/postings/{posting['id']}").status_code == 204
@@ -189,6 +210,17 @@ def test_tailored_question_gets_its_posting_and_documents(client, questions):
     assert context.startswith("<job_posting title='Backend Engineer at Acme'>\nBuild and run our payment APIs.")
     assert "<resume>\nCommon résumé\n</resume>" in context
     assert context.endswith("<cover_letter>\nDear Acme\n</cover_letter>")
+
+
+def test_company_info_follows_the_posting_in_the_context(client, questions):
+    posting = add_posting(client)
+    client.put(f"/api/postings/{posting['id']}/documents/company_info", data={"text": "Acme makes terminals."})
+    question_id = next(q["id"] for q in client.get("/api/questions").json() if q["posting_id"] == posting["id"])
+
+    context = candidate_background(question_id)
+    assert context.endswith(
+        "</job_posting>\n\n<company_info>\nAcme makes terminals.\n</company_info>"
+    )
 
 
 # --- Reading a posting from a web page ------------------------------------------------

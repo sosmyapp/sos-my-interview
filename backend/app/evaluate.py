@@ -63,14 +63,15 @@ English (the sentences only; pronunciation is measured separately from the audio
 
 Content (what was said, regardless of the English):
 - relevance: whether each answer addresses the question that was asked. If a job posting
-  is given, also whether the answer speaks to what that role needs.
+  is given, also whether the answer speaks to what that role needs; if company information
+  is given, whether it shows an accurate understanding of the company.
 - structure: a clear, easy-to-follow line, e.g. situation, action, result, without rambling.
 - specificity: concrete details, such as the candidate's own role, decisions, numbers, and
   outcomes, rather than generic claims.
 - strengths and improvements: up to three each, tied to what was actually said.
 
-The message may start with the job posting the candidate is preparing for, their résumé,
-and their cover letter. Use them as background: point out relevant experience from the
+The message may start with the job posting the candidate is preparing for, information
+about the company, their résumé, and their cover letter. Use them as background: point out relevant experience from the
 résumé or cover letter that the candidate left out, and draw on it (never on invented experience) in better_answer.
 
 {level}Scores are integers from 0 to 100. Calibrate them honestly, because an inflated score hides

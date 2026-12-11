@@ -54,6 +54,9 @@ Cover the interview the way it usually runs, in this order:
 If a résumé is given, make some of the questions about it: ask about a specific project,
 role, or claim on it that matters for this job, and probe any gap between the résumé and
 what the posting requires. If there is no résumé, keep the questions about the role.
+If company information is given, use it for the motivation and fit questions: ask about the
+company's products, customers, direction, or values the way an interviewer from that company
+would, and let it shape how the role questions are framed.
 If a cover letter is given, ask about a claim or motivation the candidate wrote in it, the
 way an interviewer who has read it would.
 
@@ -74,6 +77,7 @@ def generate_questions(
     resume: str | None,
     cover_letter: str | None = None,
     difficulty: Difficulty = "standard",
+    company_info: str | None = None,
 ) -> list[str]:
     """Return interview questions for a posting. Raises LLMError when the model fails."""
     system = SYSTEM_PROMPT.format(
@@ -83,6 +87,8 @@ def generate_questions(
         schema=TailoredQuestions.model_json_schema(),
     )
     user = f"<job_posting title={title!r}>\n{posting}\n</job_posting>"
+    if company_info:
+        user += f"\n\n<company_info>\n{company_info}\n</company_info>"
     if resume:
         user += f"\n\n<resume>\n{resume}\n</resume>"
     if cover_letter:
