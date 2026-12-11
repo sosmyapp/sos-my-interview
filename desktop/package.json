@@ -4,7 +4,7 @@
   "description": "Mock interview practice that runs on your own machine.",
   "private": true,
   "license": "MIT",
-  "version": "0.9.1",
+  "version": "0.10.0",
   "main": "dist/main.js",
   "scripts": {
     "frontend": "npm --prefix ../frontend install && npm --prefix ../frontend run build",
