@@ -277,7 +277,8 @@ let offeredCamera = false
  * report a failure. The microphone comes first: an answer cannot be recorded without it.
  */
 async function offerPrivacySettings() {
-  if (offeringSettings) return
+  // Linux has no such settings, and Electron reads the access status only on macOS and Windows.
+  if (offeringSettings || !privacySettings(process.platform, 'microphone')) return
   const device = (['microphone', 'camera'] as const).find(
     (d) => systemPreferences.getMediaAccessStatus(d) === 'denied' && !(d === 'camera' && offeredCamera),
   )
