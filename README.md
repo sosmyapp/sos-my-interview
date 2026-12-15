@@ -25,7 +25,7 @@ and what you said.
 The app runs locally for a single user; there is no account, server, or deployment.
 
 ## Install
-Installers for **Apple Silicon Macs** and **64-bit Windows** are attached to each
+Installers for **Apple Silicon Macs**, **64-bit Windows**, and **64-bit Linux** are attached to each
 [release](https://github.com/sosmyapp/sos-my-interview/releases/latest).
 
 ### macOS
@@ -55,11 +55,28 @@ The Windows installer is built and checked by automated jobs only (the backend's
 server started as the app starts it, and the installer built); it has not been tried by hand
 on a Windows machine yet. Please open an issue if something does not work.
 
-On Intel Macs and Linux there is no installer yet; [run it from source](#run-from-source).
+### Linux
+For 64-bit PCs (x86-64), from the first release that lists a `.deb` or `.AppImage` file.
+
+- **Debian, Ubuntu, and their relatives**: download `SOS-My-Interview-<version>-amd64.deb` and
+  install it with `sudo apt install ./SOS-My-Interview-<version>-amd64.deb`, which also installs
+  the libraries it needs. Open **SOS My Interview** from the applications menu.
+- **Other distributions**: download `SOS-My-Interview-<version>-x86_64.AppImage`, make it
+  executable (`chmod +x SOS-My-Interview-<version>-x86_64.AppImage`), and run it. On Ubuntu
+  24.04 or later use the `.deb` instead: Ubuntu may stop the AppImage at launch with a sandbox
+  error.
+
+The first launch downloads Python and the Python packages, as on macOS. Like the Windows app,
+the Linux app has been tried only by automated checks and in a container, not on a desktop by
+hand. Please open an issue if something does not work.
+
+### Other systems
+On Intel Macs there is no installer yet; [run it from source](#run-from-source).
 
 ### Where files are kept, and uninstalling
 Everything the installed app puts on disk is in one folder,
-`~/Library/Application Support/SOS My Interview/` (on Windows, `%APPDATA%\SOS My Interview\`):
+`~/Library/Application Support/SOS My Interview/` (on Windows, `%APPDATA%\SOS My Interview\`; on
+Linux, `~/.config/SOS My Interview/`):
 
 - `data/` — your interviews, recordings, settings, and the speech models
 - `venv/`, `uv-cache/`, `python/` — the Python packages and Python itself, set up on the first launch
@@ -68,7 +85,9 @@ Everything the installed app puts on disk is in one folder,
 
 To back up or move your interviews, copy `data/`. Deleting the app leaves this folder in place,
 so to uninstall completely, move the app to the Trash and then delete that folder.
-On Windows, remove SOS My Interview in **Settings → Apps**, then delete that folder.
+On Windows, remove SOS My Interview in **Settings → Apps**, then delete that folder. On Linux,
+remove the package (`sudo apt remove sos-my-interview`) or delete the AppImage, then delete that
+folder.
 
 Versions up to 0.3.0 also used two shared caches. If you ran one of them, you can delete
 `~/.cache/huggingface/hub/models--Systran--faster-whisper-small.en` and, if no other tool on your
@@ -95,6 +114,8 @@ once by hand; your interviews and settings are kept, and later updates work in t
 - On Windows the app tells you about a new version and opens the download page; run the new
   installer over the old version. Your interviews and settings are kept. The check is under
   **Help → Check for Updates…**.
+- On Linux it does the same: install the new `.deb` over the old one, or replace the AppImage
+  file with the new one. Your interviews and settings are kept.
 
 ## First setup
 The app opens on the Settings page the first time.
@@ -214,13 +235,17 @@ The desktop app is an Electron window that starts and stops the backend for you.
 cd desktop
 npm install
 npm run dev    # run from this checkout, using backend/data
-npm run dist   # build desktop/release/SOS My Interview-<version>-arm64.dmg
+npm run dist   # build the installer for this system in desktop/release/ (the .dmg on a Mac)
 ```
 
 `npm run dist` first downloads the uv release pinned in `desktop/scripts/fetch-uv.mjs` (checked
 against its SHA-256) into `desktop/vendor/`, to bundle it into the app. Releases are built and
 published by GitHub Actions when a version tag is pushed; see
 [docs/git-workflow/versioning.md](docs/git-workflow/versioning.md).
+
+On Linux it builds an AppImage and a Debian package; their files are named `sos-my-interview`,
+since Chromium's sandbox cannot start the app from a folder with spaces in its name
+(`/opt/SOS My Interview`).
 
 ## Tests
 ```bash
@@ -238,8 +263,8 @@ cd backend && uv run --env-file .env pytest -m live
 ```
  Opening a pull
 request into `main` runs all three suites, the live tests (with a key kept as a repository secret),
-the frontend build, and the desktop type check
-(`.github/workflows/ci.yml`).
+the frontend build, the desktop type check, and builds of the Windows installer and the Linux
+packages (`.github/workflows/ci.yml`).
 
 ## Adding a language for the pages
 The texts of the pages are in `frontend/src/i18n/`: `en.ts` has every text by a key, and a file for

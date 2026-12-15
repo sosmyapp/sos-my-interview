@@ -25,7 +25,15 @@ Already have the app? From version 0.9.1 on it installs new versions by itself w
 2. The installer is not signed, so Windows shows "Windows protected your PC": choose **More info**, then **Run anyway**.
 3. The first launch downloads the Python packages, so it needs an internet connection and can take a few minutes. A newer version is installed by running its installer; your interviews and settings are kept.
 
-Intel Macs and Linux have no installer yet; the app can be run from source there (see the README).
+## Install (Linux, 64-bit PC)
+They are added to this page a few minutes after the macOS files.
+
+- Debian, Ubuntu, and their relatives: download \`SOS-My-Interview-${tag#v}-amd64.deb\` below and install it with \`sudo apt install ./SOS-My-Interview-${tag#v}-amd64.deb\`. Open **SOS My Interview** from the applications menu.
+- Other distributions: download \`SOS-My-Interview-${tag#v}-x86_64.AppImage\` below, make it executable (\`chmod +x\`), and run it. On Ubuntu 24.04 or later, use the \`.deb\` instead: Ubuntu may stop the AppImage at launch with a sandbox error.
+
+The first launch downloads Python and the Python packages, as on macOS. A newer version is installed by installing its package; your interviews and settings are kept.
+
+Intel Macs have no installer yet; the app can be run from source there (see the README).
 
 SHA-256 of \`$asset\`: \`$sha256\`
 
