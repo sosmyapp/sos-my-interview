@@ -2,6 +2,8 @@
   "name": "sos-my-interview",
   "productName": "SOS My Interview",
   "description": "Mock interview practice that runs on your own machine.",
+  "homepage": "https://github.com/sosmyapp/sos-my-interview",
+  "desktopName": "sos-my-interview.desktop",
   "private": true,
   "license": "MIT",
   "version": "0.10.0",
@@ -13,8 +15,8 @@
     "dev": "npm run frontend && npm run compile && electron .",
     "uv": "node scripts/fetch-uv.mjs",
     "python": "node scripts/fetch-python.mjs",
-    "package": "npm run uv && npm run python && npm run frontend && npm run compile && electron-builder --dir",
-    "dist": "npm run uv && npm run python && npm run frontend && npm run compile && electron-builder"
+    "package": "npm run uv && npm run python && npm run frontend && npm run compile && node scripts/dist.mjs --dir",
+    "dist": "npm run uv && npm run python && npm run frontend && npm run compile && node scripts/dist.mjs"
   },
   "build": {
     "appId": "local.sos-my-interview",
@@ -85,6 +87,51 @@
       "perMachine": false,
       "deleteAppDataOnUninstall": false,
       "artifactName": "SOS-My-Interview-Setup-${version}.${ext}"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png",
+      "category": "Education",
+      "synopsis": "Mock interview practice on your own machine",
+      "maintainer": "sosmyapp <https://github.com/sosmyapp/sos-my-interview>",
+      "syncDesktopName": true,
+      "desktop": {
+        "entry": {
+          "Name": "SOS My Interview"
+        }
+      }
+    },
+    "appImage": {
+      "artifactName": "SOS-My-Interview-${version}-${arch}.${ext}"
+    },
+    "deb": {
+      "artifactName": "SOS-My-Interview-${version}-${arch}.${ext}",
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0",
+        "libasound2 | libasound2t64",
+        "libgbm1"
+      ]
     }
   },
   "devDependencies": {
