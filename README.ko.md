@@ -23,7 +23,7 @@
 계정 가입이나 서버가 없는 1인용 앱입니다.
 
 ## 설치
-**Apple Silicon Mac**과 **64비트 Windows**용 설치 파일을 [최신 릴리스](https://github.com/sosmyapp/sos-my-interview/releases/latest)에서 받을 수 있습니다.
+**Apple Silicon Mac**, **64비트 Windows**, **64비트 Linux**용 설치 파일을 [최신 릴리스](https://github.com/sosmyapp/sos-my-interview/releases/latest)에서 받을 수 있습니다.
 
 ### macOS
 1. [최신 릴리스](https://github.com/sosmyapp/sos-my-interview/releases/latest)에서 `.dmg` 파일을 내려받아 열고, 앱을 Applications 폴더로 끌어다 놓습니다.
@@ -42,7 +42,16 @@
 
 Windows 설치 파일은 자동화된 검사(백엔드 테스트, 앱과 같은 방식의 서버 시작, 설치 파일 빌드)만 거쳤고, 아직 실제 Windows에서 직접 써 보지는 못했습니다. 문제가 있으면 이슈로 알려 주세요.
 
-Intel Mac, Linux용 설치 파일은 아직 없습니다. 이 경우 [소스에서 실행](README.md#run-from-source)할 수 있습니다.
+### Linux
+64비트 PC(x86-64)에서 쓸 수 있습니다. `.deb`나 `.AppImage` 파일이 올라온 첫 릴리스부터 제공됩니다.
+
+- **Debian, Ubuntu 계열**: `SOS-My-Interview-<버전>-amd64.deb`를 내려받아 `sudo apt install ./SOS-My-Interview-<버전>-amd64.deb`로 설치합니다. 필요한 라이브러리도 함께 설치됩니다. 앱 메뉴에서 **SOS My Interview**를 엽니다.
+- **그 밖의 배포판**: `SOS-My-Interview-<버전>-x86_64.AppImage`를 내려받아 실행 권한을 준 뒤(`chmod +x`) 실행합니다. Ubuntu 24.04 이상에서는 샌드박스 오류로 AppImage가 열리지 않을 수 있으니 `.deb`를 쓰세요.
+
+처음 실행할 때 macOS와 마찬가지로 Python과 필요한 패키지를 내려받습니다. Windows 앱처럼 Linux 앱도 자동화된 검사와 컨테이너에서만 확인했고, 데스크톱에서 직접 써 보지는 못했습니다. 문제가 있으면 이슈로 알려 주세요.
+
+### 그 밖의 시스템
+Intel Mac용 설치 파일은 아직 없습니다. 이 경우 [소스에서 실행](README.md#run-from-source)할 수 있습니다.
 
 ## 업데이트
 0.3.0 버전부터는 앱을 열 때 새 버전이 있는지 확인합니다. 새 버전이 있으면 알림 창이 뜨고, "Update and Restart"를 누르면 앱이 새 버전을 내려받아 스스로 교체한 뒤 다시 열립니다. 면접 기록과 설정은 그대로 유지됩니다. 메뉴의 **SOS My Interview → Check for Updates…**나 설정 맨 아래의 **업데이트 확인**으로 직접 확인할 수도 있고, 그 칸에 지금 버전이 나옵니다. 설정에서 확인하면 결과가 화면에 한국어로 나오고, 새 버전이 있으면 "업데이트하고 다시 시작" 버튼이 생깁니다. 브라우저에서는 내려받기 링크를 보여 줍니다.
@@ -52,6 +61,7 @@ Intel Mac, Linux용 설치 파일은 아직 없습니다. 이 경우 [소스에�
 - 업데이트 뒤에 macOS가 카메라와 마이크 권한을 다시 물을 수 있습니다.
 - 앱을 Applications 폴더로 옮기지 않고 실행한 경우 등 스스로 교체할 수 없을 때는 다운로드 페이지를 열어 줍니다.
 - Windows에서는 새 버전을 알려 주고 다운로드 페이지를 엽니다. 새 설치 파일을 그대로 실행하면 되고, 면접 기록과 설정은 유지됩니다. 확인은 메뉴의 **Help → Check for Updates…**에 있습니다.
+- Linux도 마찬가지입니다. 새 `.deb`를 덮어 설치하거나 AppImage 파일을 새것으로 바꾸면 되고, 면접 기록과 설정은 유지됩니다.
 
 ## 처음 설정
 앱을 처음 열면 설정 화면이 나옵니다.
@@ -80,7 +90,7 @@ API 키는 내 컴퓨터에만 저장되고, 저장한 뒤에는 화면에 다�
 - **첫 답변이 "음성 인식 모델을 내려받는 중입니다"에서 기다려요.** 음성 인식 모델을 다 받기 전에 답변하면, 다운로드가 끝난 뒤에 자동으로 이어서 처리됩니다. 답변은 사라지지 않습니다.
 - **발음 점수가 Pronunciation 하나만 나와요.** 음성 입력을 지원하지 않는 모델에서는 억양과 강세를 채점하지 못합니다. Gemini 모델을 쓰면 세 가지가 모두 나옵니다.
 - **화면이 영어예요.** 설정의 **Your language**에서 한국어를 고르면 화면과 피드백 설명이 한국어로 바뀝니다. 질문과 모범 답안은 영어 연습용이라 영어 그대로입니다.
-- **내 데이터는 어디에 있나요?** `~/Library/Application Support/SOS My Interview/data/`(Windows는 `%APPDATA%\SOS My Interview\data\`)에 저장됩니다. 백업하거나 다른 컴퓨터로 옮길 때는 이 폴더를 복사하면 됩니다.
+- **내 데이터는 어디에 있나요?** `~/Library/Application Support/SOS My Interview/data/`(Windows는 `%APPDATA%\SOS My Interview\data\`, Linux는 `~/.config/SOS My Interview/data/`)에 저장됩니다. 백업하거나 다른 컴퓨터로 옮길 때는 이 폴더를 복사하면 됩니다.
 
 ## 완전히 삭제하기
 앱을 휴지통에 넣어도 앱이 만든 파일은 남습니다. 완전히 지우려면 앱을 삭제한 뒤 아래 폴더를 지워 주세요. 면접 기록, 녹화, 음성 모델, Python 패키지가 모두 이 폴더 하나에 들어 있습니다.
@@ -89,7 +99,7 @@ API 키는 내 컴퓨터에만 저장되고, 저장한 뒤에는 화면에 다�
 ~/Library/Application Support/SOS My Interview/
 ```
 
-Windows에서는 **설정 → 앱**에서 SOS My Interview를 제거한 뒤 `%APPDATA%\SOS My Interview\` 폴더를 지워 주세요.
+Windows에서는 **설정 → 앱**에서 SOS My Interview를 제거한 뒤 `%APPDATA%\SOS My Interview\` 폴더를 지워 주세요. Linux에서는 패키지를 제거하거나(`sudo apt remove sos-my-interview`) AppImage 파일을 지운 뒤 `~/.config/SOS My Interview/` 폴더를 지워 주세요.
 
 0.3.0 이하 버전을 쓴 적이 있다면 공용 캐시 폴더에도 파일이 남아 있을 수 있습니다. `~/.cache/huggingface/hub/models--Systran--faster-whisper-small.en`을 지우고, 다른 프로그램이 uv를 쓰지 않는다면 `~/.cache/uv`도 지워도 됩니다.
 

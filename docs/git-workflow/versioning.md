@@ -44,7 +44,7 @@ It is written in three files, which must match:
 
 - `backend/pyproject.toml` (`version`)
 - `frontend/package.json` (`version`)
-- `desktop/package.json` (`version`) — this one names the built app, its `.dmg`, and the Windows installer
+- `desktop/package.json` (`version`) — this one names the built app, its `.dmg`, the Windows installer, and the Linux packages
 
 ## Releasing
 
@@ -68,7 +68,9 @@ Versions are raised at release time, not in every PR.
    version in the three files, runs the tests, builds the macOS installer (`.dmg`) and the
    archive the app updates itself from (`.zip`), and publishes a GitHub Release with both
    attached and generated release notes. A Windows job then builds the Windows installer
-   (`SOS-My-Interview-Setup-<version>.exe`) and adds it to the same release a few minutes later.
+   (`SOS-My-Interview-Setup-<version>.exe`) and a Linux job builds the Linux packages
+   (`SOS-My-Interview-<version>-x86_64.AppImage` and `SOS-My-Interview-<version>-amd64.deb`);
+   both are added to the same release a few minutes later.
    Installed apps offer the new version to their users once the release is marked as the latest. If the
    check or a test fails, nothing is published; fix it on `main` and release a new version.
 
