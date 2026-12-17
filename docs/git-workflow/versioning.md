@@ -69,7 +69,8 @@ Versions are raised at release time, not in every PR.
    archive the app updates itself from (`.zip`), and publishes a GitHub Release with both
    attached and generated release notes. A Windows job then builds the Windows installer
    (`SOS-My-Interview-Setup-<version>.exe`) and a Linux job builds the Linux packages
-   (`SOS-My-Interview-<version>-x86_64.AppImage` and `SOS-My-Interview-<version>-amd64.deb`);
+   (`SOS-My-Interview-<version>-x86_64.AppImage` and `SOS-My-Interview-<version>-amd64.deb`, and
+   their `-arm64` twins for 64-bit ARM);
    both are added to the same release a few minutes later.
    Installed apps offer the new version to their users once the release is marked as the latest. If the
    check or a test fails, nothing is published; fix it on `main` and release a new version.
