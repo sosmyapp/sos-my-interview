@@ -4,17 +4,20 @@
 // name ("SOS My Interview") Chromium's sandbox helper cannot start the app's processes, so on
 // Linux the packages are named "sos-my-interview". Only the files are: the app keeps the name in
 // package.json, and with it its window title and its folder for data.
+//
+// The Linux packages are built for the processor of the machine that builds them (x64 or arm64),
+// since the uv they ship is the one fetch-uv.mjs downloaded for that machine.
 import { spawnSync } from 'node:child_process'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-export function builderArgs(platform, args) {
-  return platform === 'linux' ? [...args, '-c.productName=sos-my-interview'] : args
+export function builderArgs(platform, arch, args) {
+  return platform === 'linux' ? [...args, '-c.productName=sos-my-interview', `--${arch}`] : args
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const desktop = join(dirname(fileURLToPath(import.meta.url)), '..')
-  const result = spawnSync('npx', ['electron-builder', ...builderArgs(process.platform, process.argv.slice(2))], {
+  const result = spawnSync('npx', ['electron-builder', ...builderArgs(process.platform, process.arch, process.argv.slice(2))], {
     cwd: desktop,
     stdio: 'inherit',
     // npx is a script on Windows, which only a shell runs.
