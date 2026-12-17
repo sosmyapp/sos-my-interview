@@ -6,7 +6,7 @@
   "desktopName": "sos-my-interview.desktop",
   "private": true,
   "license": "MIT",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "main": "dist/main.js",
   "scripts": {
     "frontend": "npm --prefix ../frontend install && npm --prefix ../frontend run build",
